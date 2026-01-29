@@ -1,5 +1,1 @@
-# Contents
-
-- Quickstart guide
-- General Documentation
-- How to contribute
+# Quickstart guide belongs here
