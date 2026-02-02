@@ -27,6 +27,8 @@ After choosing and resolving an issue, you create a new branch on your own MULE 
 
 The pull request should detail the changes you made, and your commits should detail the code history in an easy to follow manner. This isn't always easy, but it makes it easier for reviewers to review!
 
+Examples of prior pull requests can be seen [here](https://github.com/nu-ZOO/MULE/pulls?q=is%3Apr+is%3Aclosed).
+
 ## Respond to comments
 
 Your code will be reviewed by a reviewer from the [nu-ZOO](https://github.com/nu-ZOO), who will provide comments and suggestions to make the code better before approving it to be merged into MULE. 
