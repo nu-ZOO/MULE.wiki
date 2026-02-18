@@ -12,7 +12,7 @@ In our examples below, we'll be working with CAEN digitiser data:
 
 ## WaveDump 1 Decoding Example
 
-Here we will be using [WaveDump 1](https://www.caen.it/products/caen-wavedump/) data produced using a [V1730B digitiser](https://www.caen.it/products/v1730/). The data is called `wave6.dat`; the standard output from channel 7 of a WD1 digitiser. Lets say we saved this data in `~/Downloads/test_data/`:
+Here we will be using [WaveDump 1](https://www.caen.it/products/caen-wavedump/) data produced using a [V1730B digitiser](https://www.caen.it/products/v1730/). The data is called `wave6.dat`; the standard output from channel 6 of a WD1 digitiser. Lets say we saved this data in `~/Downloads/test_data/`:
 
 ```bash
 (MULE-3.12-10-24) user@local_machine:MULE$ cd ~/Downloads/QS_directory/
