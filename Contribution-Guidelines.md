@@ -4,7 +4,7 @@ If you wish to address an issue or have found an issue yourself, this short expl
 
 ## Create/Assign yourself an Issue
 
-In the **[Issues](github.com/nu-ZOO/MULE/issues)** tab, you can either [create an issue](https://github.com/nu-ZOO/MULE/issues/new) or assign yourself to an already existing one.
+In the **[Issues](https://github.com/nu-ZOO/MULE/issues)** tab, you can either [create an issue](https://github.com/nu-ZOO/MULE/issues/new) or assign yourself to an already existing one.
 
 ## Make your changes
 After choosing an issue, you should create a new branch on your own MULE fork* and develop the changes you want to make there. The standard practice for your commits are:
