@@ -103,3 +103,50 @@ The readout to a pandas dataframe for raw waveforms is mildly annoying at the mo
 
 ***
 **ascii decoding not yet implemented.*
+
+## Waveform Averaging
+
+Features for averaging the waveforms in a single or multiple H5 files are available in the ana pack.
+This includes options for baseline subtractions, baseline suppression and secondary peak removal.
+The output waveform is saved as an H5 file.
+
+An example config for using this feature looks like this:
+
+```python
+[required]
+
+files = ['waveforms.h5']
+
+window_args = {'WINDOW_START'     : 4e2,
+    'WINDOW_END'       : 3e4,
+    'BASELINE_POINT_1' : 1e6,
+    'BASELINE_POINT_2' :  1.5e6,
+    'BASELINE_RANGE_1'  : 40e3,
+    'BASELINE_RANGE_2'  : 40e3}
+
+bin_size = 4
+chunk_size = 5 
+negative = True 
+baseline_mode = 'median'
+verbose = 1 
+peak_threshold = 1000
+suppression_threshold = 10
+
+overwrite = True
+save_path = 'average_waveform.h5'
+```
+Input the files containing the waveforms for averaging in 'files'.
+
+Input variables for baseline subtraction in the 'window args'. The values used for calculating the baseline are values within baseline ranges 1 and 2. WINDOW_START and WINDOW_END should be where you expect the signal of your waveform to start and end. Please ensure these ranges and windows don't overlap. **It is helpful to visualise some waveforms to figure the window arguments out before using the average waveform function.**
+
+Baseline_mode describes the desired method of calculating the baseline. mean, median or none.
+
+bin_size describes the time spacing inbetween each value, in ns.
+
+verbose describes how much information the averaging process prints to terminal, for example it can print which waveforms may be rejected.
+
+Peak threshold describes the maximum height at which values within a waveform after the WINDOW_END can exist before the waveform is rejected.
+
+Suppression threshold describes the level at which values below will be supressed to zero.
+
+To use this feature, setup the config file and enter: mule ana average_waveform.conf.
