@@ -115,38 +115,33 @@ An example config for using this feature looks like this:
 ```python
 [required]
 
-files = ['waveforms.h5']
+files = ['waveforms.h5']                # files to average
 
-window_args = {'WINDOW_START'     : 4e2,
-    'WINDOW_END'       : 3e4,
-    'BASELINE_POINT_1' : 1e6,
-    'BASELINE_POINT_2' :  1.5e6,
-    'BASELINE_RANGE_1'  : 40e3,
-    'BASELINE_RANGE_2'  : 40e3}
+window_args = {
+    'WINDOW_START'     : 4e2,           # start of the signal region within the waveform
+    'WINDOW_END'       : 3e4,           # end of the signal region within the waveform
+    'BASELINE_POINT_1' : 1e6,           # first baseline position
+    'BASELINE_POINT_2' :  1.5e6,        # second baseline position
+    'BASELINE_RANGE_1'  : 40e3,         # range around the first baseline position
+    'BASELINE_RANGE_2'  : 40e3}         # range around the second baseline position
 
-bin_size = 4
-chunk_size = 5 
-negative = True 
-baseline_mode = 'median'
-verbose = 1 
-peak_threshold = 1000
-suppression_threshold = 10
+bin_size = 4                            # time spacing between bins
+chunk_size = 5                          # number of waveforms passed through the processing at a time
+                                        #   with more memory, you can have a much larger chunk size
 
-overwrite = True
-save_path = 'average_waveform.h5'
+negative = True                         # boolean for whether the waveform is negative or not
+baseline_mode = 'median'                # baseline subtraction method (median, mean, or none)
+verbose = 1                             # verbosity of the function
+peak_threshold = 1000                   # Extra peaks after the waveform window are rejected. 
+                                        #  `peak_threshold` describes the maximum height at which 
+                                        #  values within a waveform after the `WINDOW_END` can exist 
+                                        #  before the waveform is rejected.
+
+suppression_threshold = 10              # values below this within the waveform will be set to 0
+
+overwrite = True                        # overwrite an existing file
+save_path = 'average_waveform.h5'       # save path of the file
 ```
-Input the files containing the waveforms for averaging in 'files'.
+Please ensure these ranges and windows don't overlap. **It is helpful to visualise some waveforms to figure the window arguments out before using the average waveform function.**
 
-Input variables for baseline subtraction in the 'window args'. The values used for calculating the baseline are values within baseline ranges 1 and 2. WINDOW_START and WINDOW_END should be where you expect the signal of your waveform to start and end. Please ensure these ranges and windows don't overlap. **It is helpful to visualise some waveforms to figure the window arguments out before using the average waveform function.**
-
-Baseline_mode describes the desired method of calculating the baseline. mean, median or none.
-
-bin_size describes the time spacing inbetween each value, in ns.
-
-verbose describes how much information the averaging process prints to terminal, for example it can print which waveforms may be rejected.
-
-Peak threshold describes the maximum height at which values within a waveform after the WINDOW_END can exist before the waveform is rejected.
-
-Suppression threshold describes the level at which values below will be supressed to zero.
-
-To use this feature, setup the config file and enter: mule ana average_waveform.conf.
+To use this feature, setup the config file and enter: `mule ana average_waveform.conf`.
